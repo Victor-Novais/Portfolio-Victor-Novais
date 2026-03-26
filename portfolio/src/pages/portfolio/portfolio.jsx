@@ -1,124 +1,68 @@
 import "./portfolio.css";
 import list from "../../assets/list.png";
-import project1 from "../../assets/project 1.png";
-import project2 from "../../assets/project-2.png";
-import project3 from "../../assets/project-3.png";
-import seta from "../../assets/seta-direita.png";
+import desktopMockup from "../../assets/mk7-front.png";
+import mobileMockup from "../../assets/mk3-left.png";
+
 export default function Portfolio() {
-  document.addEventListener("DOMContentLoaded", function () {
-    const portfolioItems = document.querySelectorAll(".portfolio-item");
-
-    portfolioItems.forEach((item) => {
-      item.addEventListener("click", function () {
-        portfolioItems.forEach((i) => i.classList.remove("active"));
-
-        if (!this.classList.contains("active")) {
-          this.classList.add("active");
-        }
-      });
-    });
-  });
-
   return (
-    <div className="hero-portfolio">
+    <section className="hero-portfolio">
+
       <h4 className="hero-h4-portfolio">
         <img src={list} alt="" />
         <i>portfolio</i>
       </h4>
-      <div>
-        <header className="header-skills">
-          Meus <span className="span-text-about">Projetos</span>
-        </header>
-        <div className="portfolio-how">
-          <div className="portfolio-item-1">
-            <div className="image-box">
-              <img src={project1} alt="" />
-            </div>
-            <div className="content-box">
-              {" "}
-              <a
-                href="https://github.com/Victor-Novais/controle-de-caixa"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div>
-                  <h3 className="portfolio-title">Loja Urban</h3>
-                  <p>
-                    O projeto se trata de um sistema de controle de fluxo de
-                    vendas, despesas e estoque.
-                  </p>
-                </div>
-                <img src={seta} className="seta-ir" alt="" />
-              </a>
-            </div>
-            <ul className="skill-project">
-              <li>JavaScript</li>
-              <li>React</li>
-              <li>Node</li>
-              <li>Sql</li>
-            </ul>
-          </div>
 
-          <div className="portfolio-item-2">
-            <div className="image-box">
-              <img src={project2} alt="" />
-            </div>
-            <div className="content-box">
-              <a
-                href="https://github.com/Victor-Novais/PayWise-FrontEnd"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {" "}
-                <div>
-                  <div>
-                    <h3 className="portfolio-title">Pay Wise</h3>
-                    <p>
-                      Criado para uma empresa a gerenciar finanças de todos os
-                      usuários.
-                    </p>
-                  </div>
-                </div>
-                <img src={seta} className="seta-ir" alt="" />
-              </a>
-            </div>
-            <ul className="skill-project">
-              <li>JavaScript</li>
-              <li>React</li>
-              <li>Node</li>
-              <li>Sql</li>
-            </ul>
-          </div>
+      <header className="header-skills">
+        Projeto <span className="span-text-about">Destaque</span>
+      </header>
 
-          <div className="portfolio-item-3">
-            <div className="image-box">
-              <img src={project3} alt="" />
-            </div>
-            <div className="content-box">
-              <a
-                href="https://github.com/Victor-Novais/dindin-bank"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div>
-                  <h3 className="portfolio-title">SecureBank</h3>
-                  <p>
-                    Este projeto permite que usuários cadastrados gerenciem suas
-                    finanças pessoais.
-                  </p>
-                </div>
-                <img src={seta} className="seta-ir" alt="" />
-              </a>
-            </div>
-            <ul className="skill-project">
-              <li>JavaScript</li>
-              <li>React</li>
-              <li>Node</li>
-              <li>Sql</li>
-            </ul>
+      <div className="portfolio-featured">
+
+        {/* MOCKUPS */}
+        <div className="mockup-area">
+          <img src={desktopMockup} className="mockup-desktop" />
+          <img src={mobileMockup} className="mockup-mobile" />
+        </div>
+
+        {/* TEXTO */}
+        <div className="portfolio-info">
+          <h3>Mídias por Vick</h3>
+
+          <p>
+            Landing page moderna focada em produção audiovisual,
+            com storytelling visual forte e experiência responsiva
+            para mobile e desktop.
+          </p>
+
+          <ul className="skill-project">
+            <li>React</li>
+            <li>GSAP</li>
+            <li>CSS</li>
+            <li>UI/UX</li>
+          </ul>
+
+          <div className="portfolio-buttons">
+            <a
+              href="https://midias-porvickk.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary"
+            >
+              Ver Projeto
+            </a>
+
+            <a
+              href="https://github.com/Victor-Novais"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline"
+            >
+              GitHub
+            </a>
           </div>
         </div>
+
       </div>
-    </div>
+    </section>
   );
 }
