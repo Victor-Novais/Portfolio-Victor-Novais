@@ -1,40 +1,73 @@
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-.App {
+body {
+  overflow-x: hidden;
+  background-color: #1f1f1f;
+}
 
+/* =============================================================
+   APP SHELL — Main container
+   ============================================================= */
+
+.App {
   width: 100%;
-  height: 100%;
-  background-color: #1F1F1F;
+  min-height: 100vh;
+  background-color: #1f1f1f;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  overflow-x: hidden;
 }
+
+/* =============================================================
+   SECTION WRAPPER — Uniform centering for ALL pages
+   ============================================================= */
 
 .section {
+  /* Animação do GSAP */
   opacity: 0;
+  transition:
+    opacity 1s ease-out,
+    transform 1s ease-out;
 
-  transition: opacity 1s ease-out, transform 1s ease-out;
+  /* Ocupa pelo menos a tela toda */
+  min-height: 100vh;
+  width: 100%;
+
+  /* Flexbox para centralização perfeita horizontal e vertical */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Padding interno consistente */
+  padding: 2rem 5%;
+
+  /* Desktop: Espaço para a barra lateral esquerda (300px largura + 20px margem = ~320px)
+     Vamos colocar 350px para ter um respiro seguro. */
+  padding-left: max(5%, 350px);
 }
 
-@media (min-width: 1024px) and (max-width: 1919px) {
-  body {
-    zoom: 0.8;
+/* =============================================================
+   RESPONSIVE — Tablet and Mobile (<= 1024px)
+   ============================================================= */
+
+@media (max-width: 1024px) {
+  .section {
+    /* Quando a sidebar sai da lateral, removemos o padding-left forçado */
+    padding-left: 5%;
+    padding-right: 5%;
+
+    /* Permite que o conteúdo determine a altura se for maior que a tela,
+       mas mantém o min-height 100vh para telas menores */
+    min-height: 100vh;
+    justify-content: center;
   }
-
-
-}
-
-@media (min-width: 1920px) {
-  body {
-    zoom: 1;
-  }
-
-
 }

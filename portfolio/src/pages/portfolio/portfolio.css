@@ -1,152 +1,165 @@
+/* =============================================================
+   PORTFOLIO
+   ============================================================= */
 .hero-portfolio {
   width: 100%;
-  max-width: 1100px;
-  margin: 150px auto;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-/* TAG */
-.hero-h4-portfolio {
+.hero-tag {
   font-size: 12px;
-  color: #fff;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: 300;
   border: 1px solid #565656;
-  padding: 9px 20px;
+  padding: 8px 20px;
   border-radius: 30px;
   display: inline-flex;
   align-items: center;
-  margin-bottom: 40px;
+  gap: 10px;
+  margin-bottom: 30px;
 }
-
-.hero-h4-portfolio img {
+.hero-tag img {
   width: 20px;
-  margin-right: 10px;
-  filter: invert(1);
+  filter: brightness(0) saturate(100%) invert(100%);
 }
 
-/* TITULO */
-.header-skills {
-  font-size: 40px;
+.portfolio-title {
+  font-family: "Inter", sans-serif;
+  color: white;
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1.25;
   margin-bottom: 60px;
 }
 
-.span-text-about {
+.highlight-text {
   color: #28e98c;
+  font-weight: 400;
 }
 
-/* LAYOUT PRINCIPAL */
 .portfolio-featured {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 60px;
   flex-wrap: wrap;
+  width: 100%;
 }
 
-/* MOCKUPS */
 .mockup-area {
   position: relative;
-  flex: 1;
+  flex: 1 1 500px;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .mockup-desktop {
   width: 100%;
   max-width: 650px;
+  height: auto;
   transition: transform 0.4s ease;
+  object-fit: contain;
 }
 
 .mockup-mobile {
   position: absolute;
-  width: 180px;
-  bottom: -30px;
-  right: -40px;
+  width: 25%;
+  max-width: 180px;
+  bottom: -5%;
+  right: -5%;
   transition: transform 0.4s ease;
+  object-fit: contain;
 }
 
-/* HOVER INSANO 🔥 */
-.mockup-area:hover .mockup-desktop {
-  transform: scale(1.03);
-}
+.mockup-area:hover .mockup-desktop { transform: scale(1.03); }
+.mockup-area:hover .mockup-mobile { transform: translateY(-10px); }
 
-.mockup-area:hover .mockup-mobile {
-  transform: translateY(-10px);
-}
-
-/* TEXTO */
 .portfolio-info {
-  flex: 1;
+  flex: 1 1 400px;
   max-width: 500px;
 }
 
-.portfolio-info h3 {
+.project-name {
+  font-family: "Inter", sans-serif;
+  color: white;
   font-size: 32px;
   margin-bottom: 15px;
+  font-weight: 600;
 }
 
-.portfolio-info p {
+.project-description {
+  font-family: "Inter", sans-serif;
   color: #aaa;
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
-
-/* SKILLS */
-.skill-project {
-  display: flex;
-  gap: 10px;
   margin-bottom: 25px;
+  line-height: 1.6;
+  font-size: 16px;
 }
 
-.skill-project li {
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  list-style: none;
+  padding: 0;
+}
+
+.project-tags li {
+  font-family: "Inter", sans-serif;
   background: #1a1a1a;
+  color: #fff;
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 12px;
+  border: 1px solid #333;
 }
 
-/* BOTÕES */
 .portfolio-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 15px;
 }
 
-.btn-primary {
-  background: #28e98c;
-  color: white;
-  padding: 10px 22px;
+.btn-primary, .btn-outline {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
   border-radius: 8px;
   text-decoration: none;
-  transition: 0.3s;
+  transition: all 0.3s ease;
+  text-align: center;
 }
 
-.btn-primary:hover {
-  background: #1a1a1a;
-  border: 1px solid #28e98c;
+.btn-primary { background: #28e98c; color: #000; border: 1px solid #28e98c; }
+.btn-primary:hover { background: #1a1a1a; color: #28e98c; }
+.btn-outline { border: 1px solid #28e98c; color: #28e98c; background: transparent; }
+.btn-outline:hover { background: #28e98c; color: #000; }
+
+@media (max-width: 1024px) {
+  .portfolio-featured { gap: 40px; }
+  .portfolio-title { font-size: 40px; margin-bottom: 40px; }
+  .mockup-mobile { right: 0; width: 28%; }
 }
 
-.btn-outline {
-  border: 1px solid #28e98c;
-  color: #28e98c;
-  padding: 10px 22px;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.btn-outline:hover {
-  background: #28e98c;
-  color: white;
-}
-
-/* RESPONSIVO */
 @media (max-width: 768px) {
-  .portfolio-featured {
-    flex-direction: column;
-  }
+  .portfolio-featured { flex-direction: column; align-items: center; gap: 50px; }
+  .portfolio-title { font-size: 32px; text-align: center; align-self: center; }
+  .hero-tag { align-self: center; }
+  .portfolio-info { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .project-tags { justify-content: center; }
+  .mockup-mobile { width: 25%; right: -2%; }
+}
 
-  .mockup-mobile {
-    width: 140px;
-    right: 0;
-  }
-
-  .header-skills {
-    font-size: 28px;
-  }
+@media (max-width: 480px) {
+  .portfolio-title { font-size: 26px; }
+  .project-name { font-size: 24px; }
+  .project-description { font-size: 15px; }
+  .btn-primary, .btn-outline { width: 100%; }
 }

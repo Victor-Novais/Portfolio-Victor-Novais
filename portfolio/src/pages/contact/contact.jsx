@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import emailjs from 'emailjs-com';
 import './contact.css';
-import contact from '../../assets/cifrao-com-luz.png';
+import contactIcon from '../../assets/cifrao-com-luz.png';
 
 export default function Contact() {
     const form = useRef();
@@ -19,56 +19,49 @@ export default function Contact() {
     };
 
     return (
-        <div className="hero-contact">
-            <h4 className="hero-h4-contact">
-                <img src={contact} alt="" /><i>portfolio</i>
-            </h4>
-            <div>
-                <header className="header-skills">Entre em <span className="span-text-about">Contato!</span></header>
-                <h3 className='contact-h3'>victornovais1337@gmail.com</h3>
+        <article className="hero-contact">
+            <div className="hero-tag">
+                <img src={contactIcon} alt="Contato" />
+                <span>Contato</span>
             </div>
 
-            <form ref={form} onSubmit={sendEmail}>
-                <div className="row">
-                    <div className="col-md-6">
-                        <div className="input-group">
-                            <label htmlFor="full-name">Nome completo <sup>*</sup></label>
-                            <input type="text" name="fullName" id="full-name" placeholder="Your Full Name" required />
-                        </div>
-                    </div>
-                    <div className="col-md-6">
-                        <div className="input-group">
-                            <label htmlFor="email">Email <sup>*</sup></label>
-                            <input type="email" name="email" id="email" placeholder="Your email address" required />
-                        </div>
-                    </div>
-                    <div className="col-md-6">
-                        <div className="input-group">
-                            <label htmlFor="phone-number">Telefone <span>(optional)</span></label>
-                            <input type="text" name="phoneNumber" id="phone-number" placeholder="Your phone number" />
-                        </div>
-                    </div>
-                    <div className="col-md-6"></div>
-                    <div className="col-md-12">
-                        <div className="input-group">
-                            <label htmlFor="budget">Seu orçamento <span>(optional)</span></label>
-                            <input type="number" name="budget" id="budget" placeholder="A range budget for your project" />
-                        </div>
-                    </div>
-                    <div className="col-md-12">
-                        <div className="input-group">
-                            <label htmlFor="message">Menssagem</label>
-                            <textarea name="message" id="message" placeholder="Write your message here ..."></textarea>
-                        </div>
-                    </div>
+            <h2 className="contact-title">
+                Entre em <span className="highlight-text">Contato!</span>
+            </h2>
+            <h3 className="contact-email-subtitle">victornovais1337@gmail.com</h3>
 
-                    <div className="col-md-12">
-                        <div className="input-group submit-btn-wrap">
-                            <button className="theme-btn" name="submit" type="submit" id="submit-form">Enviar</button>
-                        </div>
+            <form ref={form} onSubmit={sendEmail} className="contact-form">
+                <div className="form-row">
+                    <div className="input-group">
+                        <label htmlFor="full-name">Nome completo <sup>*</sup></label>
+                        <input type="text" name="fullName" id="full-name" placeholder="Seu nome completo" required />
+                    </div>
+                    <div className="input-group">
+                        <label htmlFor="email">Email <sup>*</sup></label>
+                        <input type="email" name="email" id="email" placeholder="Seu endereço de email" required />
                     </div>
                 </div>
+
+                <div className="form-row">
+                    <div className="input-group">
+                        <label htmlFor="phone-number">Telefone <span>(opcional)</span></label>
+                        <input type="text" name="phoneNumber" id="phone-number" placeholder="Seu número de telefone" />
+                    </div>
+                    <div className="input-group">
+                        <label htmlFor="budget">Seu orçamento <span>(opcional)</span></label>
+                        <input type="number" name="budget" id="budget" placeholder="Orçamento para o projeto" />
+                    </div>
+                </div>
+
+                <div className="input-group full-width">
+                    <label htmlFor="message">Mensagem</label>
+                    <textarea name="message" id="message" placeholder="Escreva sua mensagem aqui..."></textarea>
+                </div>
+
+                <div className="submit-btn-wrap">
+                    <button className="theme-btn-form" name="submit" type="submit">Enviar Mensagem</button>
+                </div>
             </form>
-        </div>
+        </article>
     );
 }

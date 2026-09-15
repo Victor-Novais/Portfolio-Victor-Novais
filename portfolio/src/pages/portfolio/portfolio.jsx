@@ -5,36 +5,34 @@ import mobileMockup from "../../assets/mk3-left.png";
 
 export default function Portfolio() {
   return (
-    <section className="hero-portfolio">
+    <article className="hero-portfolio">
+      <div className="hero-tag">
+        <img src={list} alt="Portfólio" />
+        <span>Portfólio</span>
+      </div>
 
-      <h4 className="hero-h4-portfolio">
-        <img src={list} alt="" />
-        <i>portfolio</i>
-      </h4>
-
-      <header className="header-skills">
-        Projeto <span className="span-text-about">Destaque</span>
-      </header>
+      <h2 className="portfolio-title">
+        Projeto <span className="highlight-text">Destaque</span>
+      </h2>
 
       <div className="portfolio-featured">
-
         {/* MOCKUPS */}
         <div className="mockup-area">
-          <img src={desktopMockup} className="mockup-desktop" />
-          <img src={mobileMockup} className="mockup-mobile" />
+          <img src={desktopMockup} className="mockup-desktop" alt="Visualização no computador" />
+          <img src={mobileMockup} className="mockup-mobile" alt="Visualização no celular" />
         </div>
 
-        {/* TEXTO */}
+        {/* INFORMAÇÕES */}
         <div className="portfolio-info">
-          <h3>Mídias por Vick</h3>
+          <h3 className="project-name">Mídias por Vick</h3>
 
-          <p>
+          <p className="project-description">
             Landing page moderna focada em produção audiovisual,
             com storytelling visual forte e experiência responsiva
             para mobile e desktop.
           </p>
 
-          <ul className="skill-project">
+          <ul className="project-tags">
             <li>React</li>
             <li>GSAP</li>
             <li>CSS</li>
@@ -61,8 +59,7 @@ export default function Portfolio() {
             </a>
           </div>
         </div>
-
       </div>
-    </section>
+    </article>
   );
 }

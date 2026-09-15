@@ -9,85 +9,37 @@ import skills from "../../assets/skills.png";
 import sql from "../../assets/servidor-sql.png";
 
 export default function Skills() {
-  return (
-    <section id="skill">
-      <div className="hero-skills">
-        <h4 className="hero-h4-skills">
-          {" "}
-          <img src={skills} alt="" />
-          <i> Habilidades</i>
-        </h4>
-        <div className="skills-area">
-          <header className="header-skills">
-            Minhas <span className="span-text-about">Habilidades</span>
-          </header>
-          <div className="row-skills">
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={js} alt="JS"></img>
+    const skillList = [
+        { name: "JavaScript", icon: js },
+        { name: "Java", icon: java },
+        { name: "SQL", icon: sql },
+        { name: "React", icon: biblioteca },
+        { name: "Node.js", icon: nodejs },
+        { name: "HTML", icon: html },
+        { name: "CSS", icon: css }
+    ];
 
-                </div>
-                <p class="name">JavaScript</p>
-              </div>
+    return (
+        <article className="hero-skills">
+            <div className="hero-tag">
+                <img src={skills} alt="Habilidades" />
+                <span>Habilidades</span>
             </div>
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={java} alt="JS"></img>
-
-                </div>
-                <p class="name">Java</p>
-              </div>
+            
+            <h2 className="skills-title">
+                Minhas <span className="highlight-text">Habilidades</span>
+            </h2>
+            
+            <div className="row-skills">
+                {skillList.map((skill, index) => (
+                    <div className="div-skill" key={index}>
+                        <div className="skill-inner">
+                            <img className="skill-icon" src={skill.icon} alt={skill.name} />
+                        </div>
+                        <p className="skill-name">{skill.name}</p>
+                    </div>
+                ))}
             </div>
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={sql} alt="JS"></img>
-
-                </div>
-                <p class="name">SQL</p>
-              </div>
-            </div>
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={biblioteca} alt="JS"></img>
-
-                </div>
-                <p class="name">React</p>
-              </div>
-            </div>
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={nodejs} alt="JS"></img>
-
-                </div>
-                <p class="name">Node.js</p>
-              </div>
-            </div>
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={html} alt="JS"></img>
-
-                </div>
-                <p class="name">HTML</p>
-              </div>
-            </div>
-            <div className="div-skill">
-              <div class="skill">
-                <div class="skill-inner">
-                  <img className="skill-icon" src={css} alt="JS"></img>
-
-                </div>
-                <p class="name">CSS</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+        </article>
+    );
 }

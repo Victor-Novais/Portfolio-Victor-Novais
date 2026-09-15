@@ -1,347 +1,141 @@
+/* =============================================================
+   CONTACT FORM SECTION
+   ============================================================= */
 .hero-contact {
-  width: 770px;
-  height: 940px;
-  margin-top: 100px;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-.hero-h4-contact {
+.hero-tag {
   font-size: 12px;
   color: #ffffff;
   text-transform: uppercase;
   font-weight: 300;
-
   border: 1px solid #565656;
-  padding: 9px 20px;
+  padding: 8px 20px;
   border-radius: 30px;
-  margin-bottom: 53px;
   display: inline-flex;
   align-items: center;
-  margin-top: 45px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 30px;
 }
 
-.hero-h4-contact img {
+.hero-tag img {
   width: 20px;
-  margin-right: 10px;
   filter: brightness(0) saturate(100%) invert(100%);
 }
 
-.contact-h3 {
-  margin-top: -30px;
-  font-size: 28px;
-  color: #ffffff;
-
+.contact-title {
+  font-family: "Inter", sans-serif;
+  color: white;
   font-weight: 300;
+  font-size: 48px;
+  line-height: 1.25;
+  margin-bottom: 10px;
 }
 
-body,
-input,
-textarea,
-select,
-button {
-  font-family: Arial, sans-serif;
-  color: #ccc;
+.highlight-text {
+  color: #28e98c;
+  font-weight: 400;
 }
 
-.row {
-  margin-top: 20px;
+.contact-email-subtitle {
+  font-family: "Inter", sans-serif;
+  color: #999999;
+  font-weight: 400;
+  font-size: 24px;
+  margin-bottom: 40px;
+}
+
+.contact-form {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 26px;
-  margin: 0 auto;
-  max-width: 800px;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.col-md-6 {
-  flex: 1;
-  min-width: 45%;
-}
-
-.col-md-12 {
-  flex: 1 1 100%;
+.form-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 20px;
+  flex: 1;
+}
+
+.input-group.full-width {
+  width: 100%;
 }
 
 .input-group label {
-  font-size: 10px;
-  color: #ffffff;
-  margin-bottom: 5px;
-  text-transform: uppercase;
-}
-
-.input-group input,
-.input-group textarea,
-.input-group select {
-  background-color: #1f1f1f;
-  color: #ccc;
-  border: 1px solid #333;
-  padding: 10px;
+  font-family: "Inter", sans-serif;
+  color: #fff;
   font-size: 14px;
-  border-radius: 5px;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.input-group label sup { color: #28e98c; }
+.input-group label span { color: #666; font-size: 12px; }
+
+input, textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #565656;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  padding: 10px 0;
   outline: none;
+  transition: border-color 0.3s ease;
 }
 
-.input-group input::placeholder,
-.input-group textarea::placeholder {
-  color: #555;
-}
+input:focus, textarea:focus { border-bottom: 1px solid #28e98c; }
 
-.input-group select {
-  appearance: none;
-  background-color: #1f1f1f;
-  color: #ccc;
-}
-
-.input-group textarea {
+textarea {
   min-height: 100px;
   resize: vertical;
 }
 
-.upload-attachment label {
-  display: flex;
-  align-items: center;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.upload-attachment i {
-  font-size: 24px;
-  margin-right: 10px;
-}
-
-.upload-attachment input {
-  display: none;
-}
-
 .submit-btn-wrap {
-  text-align: center;
+  margin-top: 20px;
 }
 
-input,
-textarea,
-select,
-.theme-btn {
-  width: 100%;
-  margin-top: 5px;
-}
-
-sup {
-  color: #00ff96;
-}
-
-label span {
-  color: #ffffff;
-  font-size: 10px;
-}
-
-.upload-attachment label {
-  display: flex;
-  align-items: center;
-  color: #ffffff;
+.theme-btn-form {
+  background: #28e98c;
+  color: #000;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: 2px solid #28e98c;
   cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
 }
 
-.upload-attachment img.upload-icon {
-  width: 24px;
-
-  height: auto;
-  margin-right: 10px;
-  filter: brightness(0) saturate(100%) invert(100%);
+.theme-btn-form:hover {
+  background: transparent;
+  color: #28e98c;
 }
 
-@media (max-width: 640px) {
-  .hero-contact {
-    width: 500px;
-  }
+@media (max-width: 768px) {
+  .contact-title { font-size: 36px; }
+  .contact-email-subtitle { font-size: 20px; }
+  .form-row { flex-direction: column; gap: 20px; }
 }
 
-@media (max-width: 640px) {
-  .hero-contact {
-    width: 280px;
-    margin-left: -80px;
-  }
-  .contact-h3 {
-    margin-top: -30px;
-    font-size: 24px;
-    color: #ffffff;
-
-    font-weight: 300;
-  }
-}
-
-@media (max-width: 360px) {
-  .hero-contact {
-    width: 320px;
-    height: auto;
-    margin-top: 40px;
-    margin-left: 100;
-  }
-
-  .hero-h4-contact {
-    font-size: 10px;
-    padding: 7px 15px;
-    margin-top: 30px;
-    margin-bottom: 15px;
-    border-radius: 25px;
-  }
-
-  .hero-h4-contact img {
-    width: 18px;
-    margin-right: 8px;
-  }
-
-  .contact-h3 {
-    font-size: 20px;
-    margin-top: -20px;
-    color: #ffffff;
-    font-weight: 300;
-  }
-
-  .row {
-    margin-left: 0px;
-    margin-top: 15px;
-    gap: 15px;
-    max-width: 300px;
-  }
-
-  .col-md-6 {
-    flex: 1 1 100%;
-    min-width: 100%;
-  }
-
-  .input-group {
-    margin-bottom: 15px;
-  }
-
-  .input-group label {
-    font-size: 8px;
-  }
-
-  .input-group input,
-  .input-group textarea,
-  .input-group select {
-    padding: 8px;
-    font-size: 12px;
-  }
-
-  .input-group textarea {
-    min-height: 80px;
-  }
-
-  .upload-attachment label {
-    font-size: 12px;
-  }
-
-  .upload-attachment img.upload-icon {
-    width: 20px;
-  }
-
-  .submit-btn-wrap {
-    margin-top: 10px;
-  }
-
-  input,
-  textarea,
-  select,
-  .theme-btn {
-    width: 100%;
-    margin-top: 5px;
-  }
-
-  label span {
-    font-size: 8px;
-  }
-}
-@media (min-width: 800px) and (max-width: 1025px) {
-  .hero-contact {
-    width: 600px;
-    height: auto;
-    margin: 100px auto 0 50px;
-  }
-
-  .hero-h4-contact {
-    font-size: 14px;
-    padding: 10px 25px;
-    border-radius: 25px;
-    margin-top: 45px;
-    margin-bottom: 20px;
-  }
-
-  .hero-h4-contact img {
-    width: 24px;
-    margin-right: 8px;
-  }
-
-  .contact-h3 {
-    font-size: 20px;
-    margin-left: -335px;
-    margin-top: -20px;
-    margin-bottom: 20px;
-    color: #ffffff;
-    font-weight: 300;
-    text-align: center;
-  }
-
-  .row {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 26px;
-    margin: 0 auto;
-    max-width: 700px;
-  }
-
-  .col-md-6 {
-    flex: 1;
-    min-width: 45%;
-  }
-
-  .col-md-12 {
-    flex: 1 1 100%;
-  }
-
-  .input-group label {
-    font-size: 12px;
-    color: #ffffff;
-    margin-bottom: 5px;
-    text-transform: uppercase;
-  }
-
-  .input-group input,
-  .input-group textarea,
-  .input-group select {
-    background-color: #1f1f1f;
-    color: #ccc;
-    border: 1px solid #333;
-    padding: 10px;
-    font-size: 14px;
-    border-radius: 5px;
-    outline: none;
-  }
-
-  .input-group input::placeholder,
-  .input-group textarea::placeholder {
-    color: #555;
-  }
-
-  .upload-attachment label {
-    font-size: 14px;
-  }
-
-  .upload-attachment img.upload-icon {
-    width: 24px;
-    height: auto;
-    margin-right: 10px;
-    filter: brightness(0) saturate(100%) invert(100%);
-  }
-
-  .submit-btn-wrap {
-    text-align: center;
-    margin-top: 20px;
-  }
+@media (max-width: 480px) {
+  .contact-title { font-size: 28px; }
+  .contact-email-subtitle { font-size: 16px; margin-bottom: 30px; }
+  .theme-btn-form { width: 100%; }
 }
