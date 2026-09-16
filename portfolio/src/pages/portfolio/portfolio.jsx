@@ -16,13 +16,12 @@ export default function Portfolio() {
       </h2>
 
       <div className="portfolio-featured">
-        {/* MOCKUPS */}
+        
         <div className="mockup-area">
           <img src={desktopMockup} className="mockup-desktop" alt="Visualização no computador" />
           <img src={mobileMockup} className="mockup-mobile" alt="Visualização no celular" />
         </div>
 
-        {/* INFORMAÇÕES */}
         <div className="portfolio-info">
           <h3 className="project-name">Mídias por Vick</h3>
 

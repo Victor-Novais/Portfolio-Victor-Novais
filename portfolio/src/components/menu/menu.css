@@ -1,11 +1,7 @@
-/* =============================================================
-   DOCK MENU (NAVIGATION)
-   ============================================================= */
 .dock-menu {
   position: fixed;
   z-index: 50;
-  
-  /* Glassmorphism base */
+
   background: rgba(31, 31, 31, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -46,7 +42,6 @@
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
 }
 
-/* Tooltip base */
 .dock-tooltip {
   position: absolute;
   background: #28e98c;
@@ -58,22 +53,19 @@
   border-radius: 6px;
   white-space: nowrap;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  
-  /* Hidden by default with smooth transition */
+
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
   pointer-events: none;
 }
 
-/* Tooltip Arrow */
 .dock-tooltip::after {
   content: "";
   position: absolute;
   border-style: solid;
 }
 
-/* Hover effects */
 .dock-item:hover .dock-icon {
   transform: scale(1.3);
   filter: brightness(0) saturate(100%) invert(68%) sepia(53%) saturate(606%) hue-rotate(96deg) brightness(101%) contrast(92%);
@@ -84,10 +76,6 @@
   visibility: visible;
 }
 
-
-/* =============================================================
-   DESKTOP (Vertical on the right)
-   ============================================================= */
 @media (min-width: 1025px) {
   .dock-menu {
     top: 50%;
@@ -112,7 +100,6 @@
     transform: translateY(-50%) translateX(0);
   }
 
-  /* Right-facing arrow for tooltip */
   .dock-tooltip::after {
     top: 50%;
     right: -5px;
@@ -122,9 +109,6 @@
   }
 }
 
-/* =============================================================
-   MOBILE / TABLET (Horizontal Dock at bottom)
-   ============================================================= */
 @media (max-width: 1024px) {
   .dock-menu {
     bottom: 20px;
@@ -150,12 +134,10 @@
     padding: 15px 5px;
   }
 
-  /* Disable tooltips on mobile/tablet since there's no hover */
   .dock-tooltip {
     display: none !important;
   }
-  
-  /* Slight bump effect instead of big scale on touch devices */
+
   .dock-item:hover .dock-icon {
     transform: scale(1.15) translateY(-5px);
   }
