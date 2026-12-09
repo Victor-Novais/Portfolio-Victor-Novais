@@ -1,0 +1,247 @@
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Prancheta */
+    --paper: 48 14% 94%; /* #F2F1EC */
+    --paper-2: 45 10% 89%;
+    --ink: 0 0% 7%; /* #111 */
+    --ink-muted: 60 3% 30%; /* contraste ver DESIGN.md */
+    --ink-faint: 60 2% 38%;
+    --line: 48 8% 82%;
+
+    /* Bloco escuro (decisão: preços, CTA final) */
+    --night: 0 0% 7%;
+    --night-2: 0 0% 11%;
+    --on-night: 48 14% 94%;
+    --on-night-muted: 48 5% 70%;
+    --line-night: 0 0% 20%;
+
+    /* Verde Novais (único acento) */
+    --go: 152 79% 42%; /* #16C172 superfícies/botões com texto ink */
+    --go-ink: 152 83% 23%; /* texto verde sobre paper */
+    --go-light: 150 72% 56%; /* verde sobre night */
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --secondary: var(--paper-2);
+    --secondary-foreground: var(--ink);
+    --muted: var(--paper-2);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--paper-2);
+    --accent-foreground: var(--ink);
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--go-ink);
+    --radius: 0.875rem;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 160ms;
+    --dur-base: 320ms;
+    --dur-slow: 720ms;
+
+    --header-h: 4.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-color: hsl(var(--ink) / 0.35) hsl(var(--paper));
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "opsz" 14;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--go));
+    color: hsl(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--go-ink));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-night :focus-visible {
+    outline-color: hsl(var(--go-light));
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 1.25rem, 0);
+      filter: blur(6px);
+      transition:
+        opacity var(--dur-slow) var(--ease-out),
+        transform var(--dur-slow) var(--ease-out),
+        filter var(--dur-slow) var(--ease-out);
+      transition-delay: calc(var(--reveal-delay, 0) * 70ms);
+    }
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .js .line-mask > span {
+      display: inline-block;
+      transform: translate3d(0, 105%, 0);
+      animation: line-up 1s var(--ease-out) forwards;
+      animation-delay: calc(120ms + var(--line, 0) * 90ms);
+    }
+
+    .go-dot {
+      animation: go-pulse 2.4s var(--ease-in-out) infinite;
+    }
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  @keyframes line-up {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes go-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--go) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 6px hsl(var(--go) / 0);
+    }
+  }
+
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 50s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-base) var(--ease-in-out),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Régua de medição: só no comparador antes × depois, que é de fato um instrumento de medida */
+  .ruler {
+    background-image: repeating-linear-gradient(90deg, hsl(var(--ink) / 0.35) 0 1px, transparent 1px 10px);
+    background-size: 100% 6px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  }
+}
+
+@layer utilities {
+  .type-display {
+    font-variation-settings:
+      "opsz" 96,
+      "wdth" 90;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+  .type-title {
+    font-variation-settings:
+      "opsz" 48,
+      "wdth" 90;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .type-measure {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .pb-safe {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+}
