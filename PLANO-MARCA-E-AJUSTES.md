@@ -45,6 +45,25 @@ Em galego e no português antigo, **"noval" (plural "novais") é a terra lavrada
 
 **Minhas favoritas:** **1 (V·N)** é a mais forte como marca pessoal: única, legível a 16 px e com as suas iniciais. **2 (Cursor)** é a mais simples e já conversa com o seu @. **7 (Chaves com broto)** é a que melhor junta dev e o sentido do sobrenome.
 
+### 1.3c Rodada 3: N em pixels e a assinatura "N"ovais
+O N em pixels vira a **primeira letra do nome**, sem repetir: símbolo e palavra são a mesma coisa.
+
+![N em pixels](brand/conceitos/conceitos-3-pixel.png)
+
+| # | Variação | Nota |
+|---|---|---|
+| P1 | **Clássico** (5×5 arredondado, pixel verde no canto) | Equilibrado, amigável |
+| P2 | **Pixel seco** (quadrados retos, quase colados) | **O mais nítido** na assinatura e a 16 px; lê "Novais" na hora |
+| P3 | **Letreiro de LED** (pontos) | Mais leve e simpático; perde peso ao lado do texto |
+| P4 | **Alta resolução** (7×7, diagonal dupla) | **O mais elegante**; parece uma letra desenhada, sem perder os pixels |
+| P5 | **Diagonal verde** | Conta a história do "caminho até o WhatsApp" |
+| P6 | **Cursor** (assinatura `Novais_`) | Conversa com o @novais_.dev |
+| P7 | **Negativo** | Bom como ícone de app, mas o N se perde: lembra QR code |
+| P8 | **Broto em pixels** | Junta pixel e o sentido de "novais" |
+| P9 | **Em construção** | Versão parada da animação; melhor como animação do que como logo |
+
+**Minha leitura:** **P2 (Pixel seco)** ou **P4 (Alta resolução)** como logo principal, com o pixel verde aceso. **P6 (Cursor)** e **P9 (Em construção)** viram animação no site: os pixels chegam, o verde acende e o cursor pisca.
+
 ### 1.4 Do rascunho à logo final
 1. **Você escolhe a direção** (ou uma mistura, como A com o balão no selo).
 2. **Refino do símbolo:** construção em grade, espessuras compensadas para não "engordar" em tamanho pequeno, versão simplificada para 16 px.
