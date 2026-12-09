@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Novais · prova da logo</title>
+<style>
+  @font-face { font-family: B; src: url(../conceitos/_fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: M; src: url(../conceitos/_fonts/mono.woff2) format("woff2"); }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1600px; background: #F2F1EC; color: #111; font-family: B; padding: 56px 64px; }
+  h1 { font-size: 36px; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.02em; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .t { border-radius: 20px; background: #fff; border: 1px solid #d6d4cc; height: 300px; display: grid; place-items: center; position: relative; }
+  .t.ink { background: #111; border-color: #111; }
+  .t.go { background: #16C172; border-color: #16C172; }
+  .t small { position: absolute; left: 16px; top: 12px; font-family: M; font-size: 12px; color: #6b6b66; }
+  .t.ink small { color: #9a9a92; }
+  .row { display: flex; gap: 16px; margin-top: 16px; }
+  .row .t { flex: 1; height: 220px; }
+  .sizes { display: flex; align-items: flex-end; gap: 28px; }
+  .sizes img { display: block; }
+  .ctx { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .tab { display: flex; align-items: center; gap: 8px; background: #dedcd5; border-radius: 10px 10px 0 0; padding: 8px 14px; font-size: 13px; font-family: system-ui; }
+  .badge { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #5a5a55; font-family: system-ui; }
+  .avatar { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; }
+</style>
+</head>
+<body>
+  <h1>Novais · logo P1 Clássico, prova final</h1>
+  <div class="grid">
+    <div class="t"><small>logo · cor</small><img src="novais-logo.svg" width="620" alt="" /></div>
+    <div class="t ink"><small>logo · branco</small><img src="novais-logo-branco.svg" width="620" alt="" /></div>
+    <div class="t"><small>logo · preto (impressão, carimbo)</small><img src="novais-logo-preto.svg" width="620" alt="" /></div>
+    <div class="t go"><small>logo · sobre o verde</small><img src="novais-logo-preto.svg" width="620" alt="" /></div>
+  </div>
+  <div class="row">
+    <div class="t"><small>símbolo</small><img src="novais-simbolo.svg" width="150" alt="" /></div>
+    <div class="t"><small>ícone · 512 / 180 / 64 / 32 / 16</small>
+      <div class="sizes">
+        <img src="novais-icone.svg" width="160" alt="" /><img src="novais-icone.svg" width="90" alt="" /><img src="novais-icone.svg" width="64" alt="" /><img src="novais-icone-pequeno.svg" width="32" alt="" /><img src="novais-icone-pequeno.svg" width="16" alt="" />
+      </div>
+    </div>
+    <div class="t"><small>foto de perfil (Instagram, WhatsApp)</small><div class="avatar"><img src="novais-icone.svg" width="180" alt="" style="transform:scale(1.25)" /></div></div>
+  </div>
+  <div class="row">
+    <div class="t"><small>na prática</small>
+      <div class="ctx">
+        <div class="tab"><img src="novais-icone-pequeno.svg" width="16" alt="" /> Novais · Sites que trazem clientes</div>
+        <div class="badge">Site por <img src="novais-logo-pequeno.svg" height="15" alt="Novais" /></div>
+        <img src="novais-logo-pequeno.svg" height="26" alt="" />
+      </div>
+    </div>
+    <div class="t ink"><small>mínimo: 16 px de altura</small>
+      <div class="ctx"><img src="novais-logo-pequeno-branco.svg" height="16" alt="" /><img src="novais-logo-pequeno-branco.svg" height="24" alt="" /><img src="novais-logo-branco.svg" height="40" alt="" /></div>
+    </div>
+  </div>
+</body>
+</html>

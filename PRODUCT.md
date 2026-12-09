@@ -12,7 +12,7 @@ Site da **Novais**, estúdio de uma pessoa só (**Victor Novais**, Salvador, BA)
 Profissionais liberais e pequenos negócios (contabilidade, saúde, beleza, eventos, comércio local). Não sabem nem se importam com tecnologia; compram **clientes chegando no WhatsApp**. Chegam pelo Instagram (@novais_.dev), por indicação e pelo crédito "Site por Novais" nos sites de clientes.
 
 ## Ação principal
-WhatsApp **+55 74 9989-6748** com mensagem pronta por origem (hero, pacote, teste de velocidade, formulário, case). Alternativa: **dev.victornovais@gmail.com**.
+WhatsApp **+55 (74) 99819-6748** com mensagem pronta por origem (hero, pacote, teste de velocidade, formulário, case). Alternativa: **dev.victornovais@gmail.com**.
 
 ## Oferta (aprovada)
 Landing page a partir de **R$ 1.200** · Site completo a partir de **R$ 2.500** · Redesign a partir de **R$ 1.500** · Manutenção a partir de **R$ 150/mês**.

@@ -61,23 +61,10 @@ export const PLANS: Plan[] = [
 ];
 
 export const STEPS = [
-  { title: "Entendo o seu nicho", text: "Quem compra de você, o que faz a pessoa decidir e quanto custa no seu mercado." },
-  { title: "Diagnóstico", text: "Se você já tem site: velocidade, acessibilidade e onde ele perde clientes, em números." },
-  { title: "Design com referência", text: "Um visual com a sua cara, inspirado em estúdios premiados, não em template." },
-  { title: "Caminho até o WhatsApp", text: "Cada botão leva uma mensagem pronta, para você saber o que o cliente quer antes de responder." },
-  { title: "Testado antes de ir ao ar", text: "Testes automáticos no celular e no computador, e o relatório de velocidade na sua mão." },
-];
-
-export const NICHES = [
-  "Contabilidade",
-  "Videomakers",
-  "Fitness",
-  "Saúde",
-  "Beleza e estética",
-  "Advocacia",
-  "Comércio local",
-  "Eventos",
-  "Profissionais liberais",
+  { title: "Entendo o seu negócio", text: "Quem compra de você, o que faz a pessoa decidir e, se você já tem site, onde ele está perdendo clientes." },
+  { title: "Desenho com a sua cara", text: "Um visual pensado para o seu negócio e para quem vai abrir pelo celular." },
+  { title: "Ligo tudo ao WhatsApp", text: "Cada botão leva uma mensagem pronta, para você saber o que o cliente quer antes de responder." },
+  { title: "Testo e coloco no ar", text: "Confiro no celular e no computador antes de publicar, e te mostro o antes e o depois." },
 ];
 
 export const FAQ = [

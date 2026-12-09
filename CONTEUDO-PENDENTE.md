@@ -3,7 +3,6 @@
 ## Confirmar
 | Item | Onde | Observação |
 |---|---|---|
-| **Número do WhatsApp** | `portfolio/src/lib/site.ts` e `index.html` | Usei `557499896748`, como você passou (12 dígitos). Abra o link do botão no celular e confirme que cai na sua conversa. |
 | **Atendimento fora de Salvador** | FAQ em `src/lib/offer.ts` | Escrevi "Sim, todo o processo é online". Ajuste se não for o caso. |
 | **O que cada pacote inclui** | `src/lib/offer.ts` (`PLANS`) | Os preços são os aprovados; os itens incluídos são proposta minha. |
 | **Prazos** | FAQ | Hoje diz "eu te passo junto com o orçamento". Se tiver prazo padrão (ex.: landing em 7 dias), vira destaque nos pacotes. |

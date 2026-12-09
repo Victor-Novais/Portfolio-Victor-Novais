@@ -1,6 +1,7 @@
 /** Cases reais, com números medidos (Lighthouse e build) durante os redesigns de dezembro de 2026. */
 
-export type Metric = { label: string; before: string; after: string; note?: string };
+/** label: em linguagem de cliente. tech: o nome técnico, em letra pequena, para quem quiser conferir. */
+export type Metric = { label: string; tech?: string; before: string; after: string };
 
 export type Case = {
   slug: string;
@@ -11,6 +12,8 @@ export type Case = {
   url: string;
   repo: string;
   summary: string;
+  /** O resultado em uma frase curta, no card da home. */
+  highlight: string;
   headline: string;
   problem: string[];
   solution: string[];
@@ -29,6 +32,7 @@ export const CASES: Case[] = [
     url: "https://midias-porvickk.vercel.app",
     repo: "https://github.com/Victor-Novais/midias-porvickk",
     summary: "Portfólio de vídeo que carregava 65 MB virou um site de 2,4 MB que separa noivas de empresas.",
+    highlight: "27 vezes mais leve",
     headline: "De 65 MB para 2,4 MB, e duas portas para dois tipos de cliente.",
     problem: [
       "A página baixava 65,7 MB ao abrir: 5 vídeos em autoplay ao mesmo tempo.",
@@ -43,11 +47,11 @@ export const CASES: Case[] = [
       "Formulário-relâmpago que abre o WhatsApp com tipo de evento, data e cidade.",
     ],
     metrics: [
-      { label: "Peso ao abrir", before: "65,7 MB", after: "2,4 MB" },
-      { label: "Lighthouse desktop", before: "—", after: "100/100/100/100" },
-      { label: "Acessibilidade (mobile)", before: "91", after: "100" },
-      { label: "SEO (mobile)", before: "92", after: "100" },
-      { label: "Vídeos que não tocavam", before: "2", after: "0" },
+      { label: "Quanto o celular baixa para abrir o site", tech: "peso da página", before: "65,7 MB", after: "2,4 MB (27× menos)" },
+      { label: "Vídeos que não abriam em parte dos celulares", tech: "HEVC → H.264", before: "2", after: "nenhum" },
+      { label: "Nota no teste do Google, no computador", tech: "Lighthouse desktop", before: "não medido", after: "100 em todos os critérios" },
+      { label: "Fácil de usar para quem tem baixa visão ou usa leitor de tela", tech: "acessibilidade, celular", before: "91", after: "100" },
+      { label: "Preparado para aparecer no Google", tech: "SEO, celular", before: "92", after: "100" },
     ],
     stack: ["React", "Vite", "Tailwind", "FFmpeg", "Playwright"],
     tone: "dark",
@@ -61,6 +65,7 @@ export const CASES: Case[] = [
     url: "https://camile-novais.vercel.app",
     repo: "https://github.com/Victor-Novais/camile-novais",
     summary: "Landing com cara de template virou uma página que pergunta \"Preciso declarar?\" e manda a resposta pro WhatsApp.",
+    highlight: "Cliente chega com a resposta pronta",
     headline: "Um quiz de 3 perguntas que entrega o cliente pronto no WhatsApp.",
     problem: [
       "Título genérico que servia para qualquer profissão, sem urgência nem prova.",
@@ -75,11 +80,11 @@ export const CASES: Case[] = [
       "HTML pré-renderizado, paleta AA e testes automatizados no celular e no desktop.",
     ],
     metrics: [
-      { label: "JavaScript (gzip)", before: "149 KB", after: "85 KB" },
-      { label: "Lighthouse mobile", before: "—", after: "97/100/100/100" },
-      { label: "Lighthouse desktop", before: "—", after: "100/100/100/100" },
-      { label: "Cores reprovando contraste", before: "3+", after: "0" },
-      { label: "CTAs com mensagem própria", before: "0", after: "100%" },
+      { label: "Botões que levam ao WhatsApp com a mensagem pronta", before: "nenhum", after: "todos" },
+      { label: "Endereço que o Google usava para achar o site", tech: "canonical", before: "fora do ar", after: "corrigido" },
+      { label: "Textos difíceis de ler por falta de contraste", tech: "WCAG AA", before: "3 ou mais", after: "nenhum" },
+      { label: "Nota no teste do Google, no celular", tech: "Lighthouse mobile", before: "não medido", after: "97 em velocidade, 100 no resto" },
+      { label: "Nota no teste do Google, no computador", tech: "Lighthouse desktop", before: "não medido", after: "100 em todos os critérios" },
     ],
     stack: ["React", "Vite", "Tailwind", "Playwright"],
     tone: "light",

@@ -4,8 +4,8 @@ export const BRAND = "Novais";
 export const OWNER = "Victor Novais";
 export const CITY = "Salvador, BA";
 
-// Número informado pelo Victor (12 dígitos, padrão comum do WhatsApp para DDD 74). Testar o link.
-export const WHATSAPP_NUMBER = "557499896748";
+// (74) 99819-6748
+export const WHATSAPP_NUMBER = "5574998196748";
 export const EMAIL = "dev.victornovais@gmail.com";
 
 export const SOCIAL = {

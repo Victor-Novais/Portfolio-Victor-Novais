@@ -16,7 +16,6 @@ const CasePage = () => {
   if (!c) return <NotFound />;
 
   const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
-  const weight = c.metrics[0];
 
   return (
     <>
@@ -56,20 +55,20 @@ const CasePage = () => {
           </header>
 
           <figure className="container mt-12 lg:mt-16">
-            <BeforeAfter item={c} beforeTag={weight.before} afterTag={weight.after} priority demo />
+            <BeforeAfter item={c} priority demo />
             <figcaption className="mt-3 text-sm text-ink-faint">Arraste para comparar o site antigo com o novo.</figcaption>
           </figure>
 
           <section aria-labelledby="resultado" className="container mt-20 lg:mt-28">
-            <h2 id="resultado" data-reveal className="type-display text-display-l">
-              O resultado, em números.
+            <h2 id="resultado" className="type-display text-display-l">
+              O que mudou
             </h2>
             <div className="mt-10 overflow-x-auto">
               <table className="w-full min-w-[32rem] border-t border-line text-left">
                 <thead>
                   <tr className="text-sm text-ink-faint">
                     <th scope="col" className="py-4 pr-4 font-normal">
-                      Medida
+                      <span className="sr-only">O que medimos</span>
                     </th>
                     <th scope="col" className="py-4 pr-4 font-normal">
                       Antes
@@ -81,18 +80,19 @@ const CasePage = () => {
                 </thead>
                 <tbody>
                   {c.metrics.map((m) => (
-                    <tr key={m.label} data-reveal className="border-t border-line">
-                      <th scope="row" className="py-5 pr-4 font-medium">
+                    <tr key={m.label} className="border-t border-line">
+                      <th scope="row" className="py-5 pr-6 align-top font-medium">
                         {m.label}
+                        {m.tech && <span className="mt-1 block text-xs font-normal text-ink-faint">{m.tech}</span>}
                       </th>
-                      <td className="type-measure py-5 pr-4 text-ink-muted">{m.before}</td>
-                      <td className="type-measure py-5 text-lg font-medium text-go-ink">{m.after}</td>
+                      <td className="py-5 pr-4 align-top text-ink-muted">{m.before}</td>
+                      <td className="py-5 align-top font-medium text-go-ink">{m.after}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-sm text-ink-faint">Medido com Lighthouse e com o build de produção, em dezembro de 2026.</p>
+            <p className="mt-4 text-sm text-ink-faint">Notas do Lighthouse, o teste de qualidade do Google, medidas em dezembro de 2026.</p>
           </section>
 
           <section aria-label="Problema e solução" className="container mt-20 grid gap-12 lg:mt-28 lg:grid-cols-2 lg:gap-16">
@@ -101,12 +101,12 @@ const CasePage = () => {
               { title: "O que eu fiz", items: c.solution },
             ].map((block, b) => (
               <div key={block.title}>
-                <h2 data-reveal className="type-title text-3xl">
+                <h2 className="type-title text-3xl">
                   {block.title}
                 </h2>
                 <ul className="mt-6 border-t border-line">
                   {block.items.map((item, i) => (
-                    <li key={item} data-reveal style={{ "--reveal-delay": i } as React.CSSProperties} className="flex gap-4 border-b border-line py-4">
+                    <li key={item} className="flex gap-4 border-b border-line py-4">
                       <span aria-hidden className={b === 0 ? "mt-2 size-2 shrink-0 rounded-full bg-ink/30" : "mt-2 size-2 shrink-0 rounded-full bg-go"} />
                       {item}
                     </li>
@@ -117,12 +117,12 @@ const CasePage = () => {
           </section>
 
           <section aria-labelledby="celular" className="container mt-20 lg:mt-28">
-            <h2 id="celular" data-reveal className="type-title text-3xl">
+            <h2 id="celular" className="type-title text-3xl">
               No celular, onde o cliente está.
             </h2>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:max-w-2xl sm:gap-8">
               {(["antes", "depois"] as const).map((w) => (
-                <figure key={w} data-reveal>
+                <figure key={w}>
                   <img
                     src={shot(c.slug, w, "mobile")}
                     alt={`Site de ${c.client} no celular, ${w} do redesign`}
@@ -138,7 +138,7 @@ const CasePage = () => {
             </div>
             <ul className="mt-10 flex flex-wrap gap-2" aria-label="Ferramentas">
               {c.stack.map((s) => (
-                <li key={s} className="type-measure rounded-full border border-line px-3 py-1 text-xs text-ink-muted">
+                <li key={s} className="rounded-full border border-line px-3 py-1 text-sm text-ink-muted">
                   {s}
                 </li>
               ))}

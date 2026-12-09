@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Wordmark } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,7 @@ export function Header() {
     >
       <div className="container flex h-full items-center justify-between gap-6">
         <Link to="/" aria-label="Novais, página inicial" className="rounded-sm">
-          <Wordmark />
+          <Logo size="small" animate className="h-[1.4rem] text-ink" />
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -46,7 +46,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <WhatsAppButton label="Começar um projeto" message="projeto" origin="header" size="sm" className="hidden sm:inline-flex" />
+          <WhatsAppButton label="Começar um projeto" message="projeto" origin="header" className="hidden h-10 text-sm sm:inline-flex" />
           <Sheet>
             <SheetTrigger className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden" aria-label="Abrir menu">
               <Menu className="size-5" />
@@ -55,7 +55,7 @@ export function Header() {
               <div className="flex h-[var(--header-h)] items-center justify-between px-4">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Navegue pelas seções do site</SheetDescription>
-                <Wordmark tone="night" />
+                <Logo size="small" className="h-[1.4rem] text-on-night" />
                 <SheetClose className="grid size-11 place-items-center rounded-full hover:bg-white/10" aria-label="Fechar menu">
                   <X className="size-5" />
                 </SheetClose>

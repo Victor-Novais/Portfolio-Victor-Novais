@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { Wordmark } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 
 const NotFound = () => (
   <main className="container flex min-h-svh flex-col justify-between py-8">
     <Link to="/" aria-label="Novais, página inicial">
-      <Wordmark />
+      <Logo size="small" className="h-[1.4rem]" />
     </Link>
     <div>
       <p className="type-measure text-ink-faint">404 · página não encontrada</p>
