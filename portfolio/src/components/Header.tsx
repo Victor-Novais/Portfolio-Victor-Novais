@@ -46,7 +46,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <WhatsAppButton label="Começar um projeto" message="projeto" origin="header" size="sm" className="hidden sm:inline-flex" />
+          <WhatsAppButton label="Começar um projeto" message="projeto" origin="header" className="hidden h-10 text-sm sm:inline-flex" />
           <Sheet>
             <SheetTrigger className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 lg:hidden" aria-label="Abrir menu">
               <Menu className="size-5" />

@@ -151,6 +151,7 @@ export function SpeedTest() {
                 className="mt-5"
                 label="Quero que a Novais resolva"
                 origin="speedtest"
+                orb="go"
                 text={`Oi, Victor! Testei meu site no site da Novais:\n• Site: ${result.url}\n• Nota no celular: ${result.score}\n• Aparece em: ${(result.lcp / 1000).toFixed(1).replace(".", ",")} s\nVocê consegue melhorar?`}
               />
             </div>

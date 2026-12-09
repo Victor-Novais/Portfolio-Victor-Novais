@@ -51,15 +51,14 @@ export function Contact() {
       <div className="container">
         <div className="on-night grid gap-10 rounded-[1.75rem] bg-night p-5 text-on-night sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-16">
           <div className="lg:col-span-5">
-            <h2 id="contato-title" data-reveal className="type-display text-display-xl">
+            <h2 id="contato-title" className="type-display text-display-xl">
               Bora fazer o seu?
             </h2>
-            <p data-reveal style={{ "--reveal-delay": 1 } as React.CSSProperties} className="mt-6 max-w-sm text-lede text-on-night-muted">
+            <p className="mt-6 max-w-sm text-lede text-on-night-muted">
               Três toques e a mensagem chega pronta no meu WhatsApp. Eu respondo por lá.
             </p>
             <a
-              data-reveal
-              style={{ "--reveal-delay": 2 } as React.CSSProperties}
+             
               href={mailtoUrl("Projeto de site · Novais")}
               className="mt-8 inline-flex items-center gap-2 text-on-night-muted underline-offset-4 hover:text-on-night hover:underline"
             >

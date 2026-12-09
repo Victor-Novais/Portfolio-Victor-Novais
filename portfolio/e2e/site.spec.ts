@@ -96,7 +96,7 @@ test("case abre pela home, mostra números e leva ao próximo case", async ({ pa
   await page.locator("#trabalhos").getByRole("link", { name: /Camile Novais/ }).click();
   await expect(page).toHaveURL(/\/trabalhos\/camile-novais$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("quiz");
-  await expect(page.getByRole("table")).toContainText("149 KB");
+  await expect(page.getByRole("table")).toContainText("fora do ar");
   await expect(page).toHaveTitle("Camile Novais · Case Novais");
   await page.getByRole("link", { name: /Próximo case/ }).click();
   await expect(page).toHaveURL(/\/trabalhos\/midias-porvickk$/);

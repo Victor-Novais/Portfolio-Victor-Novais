@@ -88,10 +88,10 @@ export function BeforeAfter({ item, beforeTag, afterTag, priority = false, demo 
           </span>
         </div>
 
-        <span className="type-measure absolute left-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-xs text-paper backdrop-blur-sm">
+        <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-3 py-1 text-sm text-paper backdrop-blur-sm">
           Antes{beforeTag ? ` · ${beforeTag}` : ""}
         </span>
-        <span className="type-measure absolute right-3 top-3 rounded-full bg-go px-3 py-1 text-xs text-ink">
+        <span className="absolute right-3 top-3 rounded-full bg-go px-3 py-1 text-sm text-ink">
           Depois{afterTag ? ` · ${afterTag}` : ""}
         </span>
 

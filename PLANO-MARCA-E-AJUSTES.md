@@ -5,6 +5,15 @@
 
 ---
 
+## Status (atualizado)
+- [x] WhatsApp (74) 99819-6748
+- [x] Logo P1 Clássico + kit (`brand/`, `brand/BRAND.md`) aplicada no site
+- [x] Provas em linguagem de cliente (faixa do hero, cards dos cases, tabela "O que mudou")
+- [x] "Cara de IA": itens 2 a 10 da seção 3 resolvidos; item 1 (esqueleto) reduzido: sem marquee, método em 4 passos lado a lado, dúvidas em coluna única, sem títulos fixos à esquerda
+- [ ] Item 11 (foto nova) e item 12 (frase do hero): dependem de você
+- [ ] Selo nos sites da Camile e da Vickk (PRs abertos nos repositórios deles)
+- [ ] Medição antes × depois e GA4 nos clientes
+
 ## 0. Já feito
 - [x] **WhatsApp corrigido para (74) 99819-6748** (`5574998196748`) no site, no schema e nos testes. Commit `3a5165b`, já no PR #1.
 

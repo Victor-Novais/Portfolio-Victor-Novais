@@ -2,7 +2,6 @@ import { Header } from "@/components/Header";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Hero } from "@/components/sections/Hero";
-import { Niches } from "@/components/sections/Niches";
 import { Work } from "@/components/sections/Work";
 import { TestSection } from "@/components/sections/TestSection";
 import { Method } from "@/components/sections/Method";
@@ -22,7 +21,6 @@ const Index = () => {
       <Header />
       <main id="conteudo">
         <Hero />
-        <Niches />
         <Work />
         <TestSection />
         <Method />
