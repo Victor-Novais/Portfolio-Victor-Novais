@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Novais · conceitos de logo</title>
+<style>
+  @font-face { font-family: B; src: url(_fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: M; src: url(_fonts/mono.woff2) format("woff2"); }
+  :root { --paper: #F2F1EC; --ink: #111; --go: #16C172; --muted: #5a5a55; --line: #d6d4cc; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1600px; background: var(--paper); color: var(--ink); font-family: B; padding: 64px; }
+  h1 { font-size: 40px; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.02em; }
+  .lead { margin-top: 8px; color: var(--muted); font-size: 18px; max-width: 900px; }
+  .row { display: grid; grid-template-columns: 280px 1fr; gap: 40px; border-top: 1px solid var(--line); padding: 40px 0; margin-top: 40px; }
+  .meta b { display: block; font-family: M; font-size: 14px; color: var(--muted); font-weight: 400; }
+  .meta h2 { font-size: 34px; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.02em; margin-top: 6px; }
+  .meta p { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .meta .risk { margin-top: 12px; font-size: 14px; color: var(--ink); }
+  .tiles { display: grid; grid-template-columns: 220px 1fr 1fr 220px; gap: 16px; }
+  .tile { border-radius: 20px; background: #fff; border: 1px solid var(--line); height: 220px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .tile.ink { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .tile small { position: absolute; left: 14px; top: 10px; font-family: M; font-size: 11px; color: var(--muted); }
+  .tile.ink small { color: #9a9a92; }
+  .wm { font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.035em; line-height: 1; }
+  .lock { display: flex; align-items: center; gap: 14px; }
+  .fav { display: flex; gap: 14px; align-items: end; }
+  .fav .f { border-radius: 22%; background: var(--ink); display: grid; place-items: center; }
+  .badge { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .i-bubble { position: relative; display: inline-block; }
+</style>
+</head>
+<body>
+  <h1>Novais · três direções de logo</h1>
+  <p class="lead">Rascunhos para escolher a direção. Cada linha mostra o símbolo, a assinatura horizontal no claro e no escuro, o ícone pequeno (favicon e foto de perfil) e o selo "Site por Novais" que vai no rodapé dos clientes.</p>
+
+  <!-- A · NOVAL -->
+  <section class="row">
+    <div class="meta">
+      <b>A · recomendada</b>
+      <h2>Noval</h2>
+      <p>"Novais" são terras lavradas pela primeira vez. O n é desenhado com três sulcos, um dentro do outro; o mais novo é verde: o primeiro broto. Fala de preparar o terreno para dar fruto.</p>
+      <p class="risk">Risco: abstrato. Precisa da frase do "sobre" para a história aparecer, mas o símbolo funciona sozinho como um n.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><small>símbolo</small>
+        <svg width="132" height="132" viewBox="0 0 64 64" fill="none" stroke-linecap="round">
+          <path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#111" stroke-width="5"/>
+          <path d="M19 56V34a13 13 0 0 1 26 0v22" stroke="#111" stroke-width="5"/>
+          <path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="#16C172" stroke-width="5"/>
+        </svg>
+      </div>
+      <div class="tile"><small>assinatura · claro</small>
+        <div class="lock">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#111" stroke-width="5"/><path d="M19 56V34a13 13 0 0 1 26 0v22" stroke="#111" stroke-width="5"/><path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="#16C172" stroke-width="5"/></svg>
+          <span class="wm" style="font-size:64px">novais</span>
+        </div>
+      </div>
+      <div class="tile ink"><small>assinatura · escuro</small>
+        <div class="lock">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#F2F1EC" stroke-width="5"/><path d="M19 56V34a13 13 0 0 1 26 0v22" stroke="#F2F1EC" stroke-width="5"/><path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="#16C172" stroke-width="5"/></svg>
+          <span class="wm" style="font-size:64px">novais</span>
+        </div>
+      </div>
+      <div class="tile"><small>ícone · 64 / 32 / 16 px</small>
+        <div class="fav">
+          <div class="f" style="width:64px;height:64px"><svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#F2F1EC" stroke-width="6"/><path d="M19 56V34a13 13 0 0 1 26 0v22" stroke="#F2F1EC" stroke-width="6"/><path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="#16C172" stroke-width="6"/></svg></div>
+          <div class="f" style="width:32px;height:32px"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#F2F1EC" stroke-width="8"/><path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="#16C172" stroke-width="8"/></svg></div>
+          <div class="f" style="width:16px;height:16px"><svg width="12" height="12" viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#F2F1EC" stroke-width="12"/></svg></div>
+        </div>
+        <div class="badge" style="position:absolute;bottom:14px">Site por <svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="#111" stroke-width="7"/><path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="#16C172" stroke-width="7"/></svg><b style="color:#111">novais</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B · ANTES/DEPOIS -->
+  <section class="row">
+    <div class="meta">
+      <b>B</b>
+      <h2>Antes × depois</h2>
+      <p>Um círculo cortado ao meio: metade em contorno (o site de antes), metade cheia (o de depois), e a linha verde do comparador no meio. É a promessa da Novais desenhada.</p>
+      <p class="risk">Risco: muito ligado a redesign; para quem nunca teve site, o "antes" não existe.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><small>símbolo</small>
+        <svg width="132" height="132" viewBox="0 0 64 64" fill="none">
+          <path d="M32 10a22 22 0 0 0 0 44" stroke="#111" stroke-width="4"/>
+          <path d="M32 10a22 22 0 0 1 0 44z" fill="#111"/>
+          <path d="M32 3v58" stroke="#16C172" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="6" fill="#16C172"/>
+        </svg>
+      </div>
+      <div class="tile"><small>assinatura · claro</small>
+        <div class="lock">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M32 10a22 22 0 0 0 0 44" stroke="#111" stroke-width="4"/><path d="M32 10a22 22 0 0 1 0 44z" fill="#111"/><path d="M32 3v58" stroke="#16C172" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#16C172"/></svg>
+          <span class="wm" style="font-size:64px">novais</span>
+        </div>
+      </div>
+      <div class="tile ink"><small>assinatura · escuro</small>
+        <div class="lock">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M32 10a22 22 0 0 0 0 44" stroke="#F2F1EC" stroke-width="4"/><path d="M32 10a22 22 0 0 1 0 44z" fill="#F2F1EC"/><path d="M32 3v58" stroke="#16C172" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="6" fill="#16C172"/></svg>
+          <span class="wm" style="font-size:64px">novais</span>
+        </div>
+      </div>
+      <div class="tile"><small>ícone · 64 / 32 / 16 px</small>
+        <div class="fav">
+          <div class="f" style="width:64px;height:64px"><svg width="46" height="46" viewBox="0 0 64 64" fill="none"><path d="M32 10a22 22 0 0 0 0 44" stroke="#F2F1EC" stroke-width="5"/><path d="M32 10a22 22 0 0 1 0 44z" fill="#F2F1EC"/><path d="M32 4v56" stroke="#16C172" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="f" style="width:32px;height:32px"><svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M32 10a22 22 0 0 0 0 44" stroke="#F2F1EC" stroke-width="7"/><path d="M32 10a22 22 0 0 1 0 44z" fill="#F2F1EC"/><path d="M32 4v56" stroke="#16C172" stroke-width="7" stroke-linecap="round"/></svg></div>
+          <div class="f" style="width:16px;height:16px"><svg width="12" height="12" viewBox="0 0 64 64"><path d="M32 8a24 24 0 0 1 0 48z" fill="#F2F1EC"/><path d="M32 4v56" stroke="#16C172" stroke-width="10"/></svg></div>
+        </div>
+        <div class="badge" style="position:absolute;bottom:14px">Site por <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M32 10a22 22 0 0 0 0 44" stroke="#111" stroke-width="6"/><path d="M32 10a22 22 0 0 1 0 44z" fill="#111"/><path d="M32 3v58" stroke="#16C172" stroke-width="6"/></svg><b style="color:#111">novais</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C · CONVERSA -->
+  <section class="row">
+    <div class="meta">
+      <b>C</b>
+      <h2>Conversa</h2>
+      <p>Só a palavra, com um detalhe: o pingo do i vira um balão de mensagem verde. É o resultado que o cliente compra: gente chamando.</p>
+      <p class="risk">Risco: balão de conversa é um recurso comum em marcas de atendimento; o símbolo sozinho (o balão) é pouco seu.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><small>símbolo</small>
+        <svg width="120" height="120" viewBox="0 0 64 64"><path d="M14 10h36a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H30l-12 10v-10h-4a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#16C172"/><text x="32" y="38" text-anchor="middle" font-family="B" font-weight="700" font-size="26" fill="#111">n</text></svg>
+      </div>
+      <div class="tile"><small>assinatura · claro</small>
+        <span class="wm" style="font-size:72px">nova<span class="i-bubble">ı<svg style="position:absolute;left:50%;top:-8px;transform:translateX(-50%)" width="22" height="20" viewBox="0 0 22 20"><path d="M3 0h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 5v-5H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#16C172"/></svg></span>s</span>
+      </div>
+      <div class="tile ink"><small>assinatura · escuro</small>
+        <span class="wm" style="font-size:72px">nova<span class="i-bubble">ı<svg style="position:absolute;left:50%;top:-8px;transform:translateX(-50%)" width="22" height="20" viewBox="0 0 22 20"><path d="M3 0h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 5v-5H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#16C172"/></svg></span>s</span>
+      </div>
+      <div class="tile"><small>ícone · 64 / 32 / 16 px</small>
+        <div class="fav">
+          <div class="f" style="width:64px;height:64px"><svg width="44" height="44" viewBox="0 0 64 64"><path d="M14 10h36a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H30l-12 10v-10h-4a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#16C172"/></svg></div>
+          <div class="f" style="width:32px;height:32px"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M14 10h36a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H30l-12 10v-10h-4a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#16C172"/></svg></div>
+          <div class="f" style="width:16px;height:16px"><svg width="12" height="12" viewBox="0 0 64 64"><path d="M10 8h44v40H30l-14 12V48h-6z" fill="#16C172"/></svg></div>
+        </div>
+        <div class="badge" style="position:absolute;bottom:14px">Site por <b style="color:#111">novaıs</b></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
