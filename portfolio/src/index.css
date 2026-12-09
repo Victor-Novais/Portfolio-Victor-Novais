@@ -141,8 +141,12 @@
       animation-delay: calc(120ms + var(--line, 0) * 90ms);
     }
 
-    .go-dot {
-      animation: go-pulse 2.4s var(--ease-in-out) infinite;
+    /* Logo: os pixels do N chegam um a um; o verde acende por último. */
+    .js .logo-px {
+      animation: px-in 520ms var(--ease-out) both;
+      animation-delay: calc(80ms + var(--i, 0) * 55ms);
+      transform-box: fill-box;
+      transform-origin: center;
     }
   }
 
@@ -159,13 +163,10 @@
     }
   }
 
-  @keyframes go-pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 hsl(var(--go) / 0.5);
-    }
-    50% {
-      box-shadow: 0 0 0 6px hsl(var(--go) / 0);
+  @keyframes px-in {
+    from {
+      opacity: 0;
+      transform: translateY(-40%) scale(0.6);
     }
   }
 

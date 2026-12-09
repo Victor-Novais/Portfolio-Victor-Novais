@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Wordmark } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import { NAV } from "@/lib/nav";
 import { CASES } from "@/lib/cases";
 import { CITY, EMAIL, SOCIAL, mailtoUrl } from "@/lib/site";
@@ -58,9 +58,9 @@ export function Footer() {
           </div>
         </div>
 
-        <p aria-hidden className="mt-16 select-none lg:mt-24">
-          <Wordmark className="text-[clamp(5rem,1rem+21vw,20rem)] leading-[0.8]" />
-        </p>
+        <div aria-hidden className="mb-10 mt-16 select-none lg:mb-14 lg:mt-24">
+          <Logo className="h-auto w-full max-w-[56rem] text-ink" />
+        </div>
 
         <div className="flex flex-col gap-3 border-t border-line py-6 text-sm text-ink-faint sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} Novais · Victor Novais</p>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Wordmark } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,7 @@ export function Header() {
     >
       <div className="container flex h-full items-center justify-between gap-6">
         <Link to="/" aria-label="Novais, página inicial" className="rounded-sm">
-          <Wordmark />
+          <Logo size="small" animate className="h-[1.4rem] text-ink" />
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -55,7 +55,7 @@ export function Header() {
               <div className="flex h-[var(--header-h)] items-center justify-between px-4">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Navegue pelas seções do site</SheetDescription>
-                <Wordmark tone="night" />
+                <Logo size="small" className="h-[1.4rem] text-on-night" />
                 <SheetClose className="grid size-11 place-items-center rounded-full hover:bg-white/10" aria-label="Fechar menu">
                   <X className="size-5" />
                 </SheetClose>

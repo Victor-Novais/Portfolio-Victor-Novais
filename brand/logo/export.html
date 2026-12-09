@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>export</title>
+<style>
+  @font-face { font-family: B; src: url(../conceitos/_fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { overflow: hidden; }
+  body { font-family: B; }
+  .icon { width: 100vw; height: 100vh; background: #111; display: grid; place-items: center; }
+  .icon img { width: var(--n); height: var(--n); }
+  .og { width: 1200px; height: 630px; background: #F2F1EC; color: #111; position: relative; }
+  .og .logo { position: absolute; left: 72px; top: 72px; height: 64px; }
+  .og h1 { position: absolute; left: 72px; top: 200px; font-size: 92px; line-height: .95; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.03em; width: 760px; }
+  .og p { position: absolute; left: 72px; bottom: 72px; font-size: 26px; color: #4a4a46; }
+  .og .mark { position: absolute; right: 72px; top: 50%; transform: translateY(-50%); width: 300px; height: 300px; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const kind = q.get("k");
+  if (kind === "og") {
+    document.body.innerHTML = `<div class="og">
+      <img class="logo" src="novais-logo.svg" alt="" />
+      <h1>Sites que trazem clientes.</h1>
+      <img class="mark" src="novais-simbolo.svg" alt="" />
+      <p>Victor Novais · design e código · Salvador</p>
+    </div>`;
+  } else {
+    const ratio = Number(q.get("r") || 0.56);
+    document.body.innerHTML = `<div class="icon" style="--n:${ratio * 100}vmin"><img src="${q.get("s") || "novais-simbolo-branco.svg"}" alt="" /></div>`;
+  }
+</script>
+</body>
+</html>
