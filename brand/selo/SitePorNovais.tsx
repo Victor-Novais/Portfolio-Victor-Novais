@@ -3,7 +3,7 @@
  * Copie este arquivo para o projeto do cliente e use: <SitePorNovais />.
  * Herda a cor do texto ao redor (currentColor); o pixel verde é fixo.
  */
-const PORTFOLIO_URL = "https://portfolio-victor-novais.vercel.app";
+const PORTFOLIO_URL = "https://www.novais.dev.br";
 
 export function SitePorNovais({ className = "" }: { className?: string }) {
   return (

@@ -48,7 +48,7 @@ for (const route of PRERENDER_ROUTES) {
 }
 
 // Sitemap
-const base = (process.env.VITE_SITE_URL || "https://portfolio-victor-novais.vercel.app").replace(/\/$/, "");
+const base = (process.env.VITE_SITE_URL || "https://www.novais.dev.br").replace(/\/$/, "");
 const urls = PRERENDER_ROUTES.map((r) => `  <url><loc>${base}${r === "/" ? "/" : r}</loc></url>`).join("\n");
 fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
