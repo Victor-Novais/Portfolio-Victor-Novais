@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Novais · conceitos de logo, rodada 2</title>
+<style>
+  @font-face { font-family: B; src: url(_fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+  @font-face { font-family: M; src: url(_fonts/mono.woff2) format("woff2"); }
+  :root { --paper: #F2F1EC; --ink: #111; --go: #16C172; --muted: #5a5a55; --line: #d6d4cc; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1600px; background: var(--paper); color: var(--ink); font-family: B; padding: 56px 64px; }
+  h1 { font-size: 40px; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.02em; }
+  .lead { margin-top: 8px; color: var(--muted); font-size: 18px; max-width: 1000px; }
+  .row { display: grid; grid-template-columns: 300px 1fr; gap: 32px; border-top: 1px solid var(--line); padding: 26px 0; margin-top: 26px; align-items: center; }
+  .meta b { font-family: M; font-size: 13px; color: var(--muted); font-weight: 400; }
+  .meta h2 { font-size: 28px; font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.02em; margin-top: 4px; }
+  .meta p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: 170px 1fr 1fr 190px; gap: 14px; }
+  .tile { border-radius: 18px; background: #fff; border: 1px solid var(--line); height: 170px; display: grid; place-items: center; position: relative; overflow: hidden; color: var(--ink); }
+  .tile.ink { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .wm { font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 90; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+  .mono { font-family: M; font-weight: 500; letter-spacing: -.02em; }
+  .lock { display: flex; align-items: center; gap: 12px; }
+  .stack { display: flex; flex-direction: column; line-height: 1; }
+  .sub { font-family: M; font-size: 12px; opacity: .6; margin-top: 6px; letter-spacing: 0; }
+  .fav { display: flex; gap: 12px; align-items: end; }
+  .f { border-radius: 22%; background: var(--ink); color: var(--paper); display: grid; place-items: center; }
+  .badge { position: absolute; bottom: 12px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .badge strong { color: var(--ink); }
+  .go { color: var(--go); }
+  svg { display: block; }
+</style>
+</head>
+<body>
+  <h1>Novais · mais modelos de logo</h1>
+  <p class="lead">Três frentes: as iniciais <b>V·N</b> (Victor Novais), referências de <b>dev</b> e o conceito <b>Noval</b> (novais = terra lavrada pela primeira vez). Cada modelo no claro, no escuro, como ícone pequeno e no selo dos clientes.</p>
+  <div id="board"></div>
+
+<script>
+const G = "#16C172";
+// Símbolos em viewBox 64x64; "currentColor" = tinta (preto no claro, papel no escuro).
+const S = {
+  vn: (w = 6) => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 20 50 34 14V50" stroke="currentColor" stroke-width="${w}"/><path d="M34 14 56 50V14" stroke="${G}" stroke-width="${w}"/></svg>`,
+  cursor: () => `<svg viewBox="0 0 64 64"><text x="6" y="46" font-family="B" font-weight="700" font-size="46" style="font-variation-settings:'opsz' 96,'wdth' 90" fill="currentColor">n</text><rect x="38" y="44" width="20" height="6" rx="1.5" fill="${G}"/></svg>`,
+  tag: (w = 5) => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20 5 32l11 12M48 20l11 12-11 12" stroke="${G}" stroke-width="${w}"/><path d="M24 44V30a8 8 0 0 1 16 0v14" stroke="currentColor" stroke-width="${w + 1}"/></svg>`,
+  slash: () => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24l7 20 7-20" stroke="currentColor" stroke-width="5"/><path d="M36 14 26 52" stroke="${G}" stroke-width="5"/><path d="M43 44V31a7 7 0 0 1 14 0v13" stroke="currentColor" stroke-width="5"/></svg>`,
+  arrow: (w = 6) => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V14l26 38V26" stroke="currentColor" stroke-width="${w}"/><path d="M38 26 54 10M42 10h12v12" stroke="${G}" stroke-width="${w}"/></svg>`,
+  pixel: () => {
+    const on = [[0,0],[0,1],[0,2],[0,3],[0,4],[1,1],[2,2],[3,3],[4,1],[4,2],[4,3],[4,4]];
+    let r = on.map(([x,y]) => `<rect x="${6 + x*11}" y="${6 + y*11}" width="9" height="9" rx="1.5" fill="currentColor"/>`).join("");
+    r += `<rect x="${6 + 4*11}" y="6" width="9" height="9" rx="1.5" fill="${G}"/>`;
+    return `<svg viewBox="0 0 64 64">${r}</svg>`;
+  },
+  sprout: (w = 5) => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10c-6 0-8 3-8 8v6c0 4-2 6-5 8 3 2 5 4 5 8v6c0 5 2 8 8 8M46 10c6 0 8 3 8 8v6c0 4 2 6 5 8-3 2-5 4-5 8v6c0 5-2 8-8 8" stroke="currentColor" stroke-width="${w}"/><path d="M32 50V32" stroke="${G}" stroke-width="${w}"/><path d="M32 34c0-7 5-11 11-11 0 7-5 11-11 11zM32 38c0-6-4-9-9-9 0 6 4 9 9 9z" fill="${G}"/></svg>`,
+  furrow: (w = 5) => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54V10" stroke="currentColor" stroke-width="${w}"/><path d="M54 54V10" stroke="currentColor" stroke-width="${w}"/><path d="M10 10 30 54M20 10 40 54" stroke="currentColor" stroke-width="${w}"/><path d="M30 10 50 54" stroke="${G}" stroke-width="${w}"/></svg>`,
+  seal: () => `<svg viewBox="0 0 64 64"><defs><path id="c" d="M32 32m-24 0a24 24 0 1 1 48 0a24 24 0 1 1-48 0"/></defs><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><text font-family="M" font-size="5.1" fill="currentColor" letter-spacing="0.95"><textPath href="#c">VICTOR NOVAIS · SITES · SALVADOR ·</textPath></text><text x="32" y="39" text-anchor="middle" font-family="B" font-weight="700" font-size="21" style="font-variation-settings:'opsz' 96,'wdth' 90" fill="currentColor">vn</text><circle cx="45" cy="25" r="3" fill="${G}"/></svg>`,
+  noval: (w = 5) => `<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path d="M10 56V34a22 22 0 0 1 44 0v22" stroke="currentColor" stroke-width="${w}"/><path d="M19 56V34a13 13 0 0 1 26 0v22" stroke="currentColor" stroke-width="${w}"/><path d="M28 56V35a4 4 0 0 1 8 0v21" stroke="${G}" stroke-width="${w}"/></svg>`,
+};
+
+const wm = (txt, size = 54) => `<span class="wm" style="font-size:${size}px">${txt}</span>`;
+
+const C = [
+  { id: "1", name: "V·N entrelaçado", idea: "As suas iniciais numa linha só: o V termina onde o N começa. A diagonal verde é o caminho até o cliente.", sym: S.vn, lock: () => wm("novais"), favW: 7 },
+  { id: "2", name: "Cursor novais_", idea: "O sublinhado do seu @novais_.dev vira o cursor piscando: o site sendo escrito. Dev sem ser clichê.", sym: S.cursor, lock: () => wm(`novais<span class="go">_</span>`, 60), favW: 0, lockSym: false },
+  { id: "3", name: "Tag ‹n›", idea: "O n dentro de uma tag de código. Quem é da área reconhece na hora; quem não é vê um símbolo simples.", sym: S.tag, lock: () => `<span class="wm mono" style="font-size:40px"><span class="go">&lt;</span>novais<span class="go">/&gt;</span></span>`, favW: 7, lockSym: false },
+  { id: "4", name: "v/n", idea: "Iniciais separadas por uma barra, como um caminho de pasta: victor/novais. Pessoal e técnico ao mesmo tempo.", sym: S.slash, lock: () => `<span class="stack">${wm(`victor<span class="go">/</span>novais`, 40)}<span class="sub">sites que trazem clientes</span></span>`, favW: 0, lockSym: false },
+  { id: "5", name: "N com seta", idea: "A perna do N sobe e vira uma seta: crescimento e link para fora. Lê rápido como \"N que leva a algum lugar\".", sym: S.arrow, lock: () => wm("novais"), favW: 8 },
+  { id: "6", name: "N em pixels", idea: "O N montado numa grade de pixels, com um pixel verde aceso: feito à mão, ponto por ponto.", sym: S.pixel, lock: () => wm("novais"), favW: 0 },
+  { id: "7", name: "Chaves com broto", idea: "As chaves { } do código guardando um broto: o terreno novo (noval) preparado para crescer. Une dev e o nome.", sym: S.sprout, lock: () => wm("novais"), favW: 6 },
+  { id: "8", name: "Sulcos em N", idea: "O N desenhado como um campo arado: as diagonais são sulcos, o mais novo é verde. Noval, mais geométrico.", sym: S.furrow, lock: () => wm("novais"), favW: 6 },
+  { id: "9", name: "Selo do artesão", idea: "Um carimbo redondo com o seu nome em volta e \"vn\" no centro, como assinatura de quem faz à mão. Bom para o selo nos clientes.", sym: S.seal, lock: () => `<span class="stack">${wm("Victor Novais", 40)}<span class="sub">design e código · Salvador</span></span>`, favW: 0, lockSym: false },
+  { id: "A", name: "Noval (rodada 1)", idea: "Para comparar: o n feito de três sulcos, o mais novo em verde.", sym: S.noval, lock: () => wm("novais"), favW: 7 },
+];
+
+const tile = (cls, inner) => `<div class="tile ${cls}">${inner}</div>`;
+const symbolBox = (svg, size) => `<div style="width:${size}px;height:${size}px">${svg}</div>`;
+
+document.getElementById("board").innerHTML = C.map((c) => {
+  const small = c.favW ? c.sym(c.favW + 3) : c.sym();
+  const lockInner = (c.lockSym === false ? "" : symbolBox(c.sym(), 50)) + c.lock();
+  return `<section class="row">
+    <div class="meta"><b>${c.id}</b><h2>${c.name}</h2><p>${c.idea}</p></div>
+    <div class="tiles">
+      ${tile("", symbolBox(c.sym(), 112))}
+      ${tile("", `<div class="lock">${lockInner}</div>`)}
+      ${tile("ink", `<div class="lock">${lockInner}</div>`)}
+      ${tile("", `<div class="fav">
+          <div class="f" style="width:60px;height:60px">${symbolBox(c.sym(), 42)}</div>
+          <div class="f" style="width:32px;height:32px">${symbolBox(small, 23)}</div>
+          <div class="f" style="width:16px;height:16px">${symbolBox(small, 12)}</div>
+        </div>
+        <div class="badge">Site por ${symbolBox(c.sym(), 16).replace('currentColor','#111')} <strong>novais</strong></div>`)}
+    </div>
+  </section>`;
+}).join("");
+</script>
+</body>
+</html>

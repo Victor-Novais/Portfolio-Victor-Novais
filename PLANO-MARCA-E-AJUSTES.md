@@ -27,6 +27,24 @@ Em galego e no português antigo, **"noval" (plural "novais") é a terra lavrada
 | **B · Antes × depois** | Círculo meio contorno, meio cheio, cortado pela linha verde do comparador | É a promessa desenhada e conversa com o slider do site | Fala só com quem já tem site (redesign) |
 | **C · Conversa** | Só a palavra, com o pingo do i virando balão de mensagem | Mostra o resultado: gente chamando | Balão é recurso comum; o símbolo sozinho é pouco seu |
 
+### 1.3b Rodada 2: iniciais V·N, dev e Noval
+![Mais conceitos de logo](brand/conceitos/conceitos-2.png)
+
+| # | Modelo | Ideia |
+|---|---|---|
+| 1 | **V·N entrelaçado** | Suas iniciais numa linha só; a diagonal verde do N é o caminho até o cliente |
+| 2 | **Cursor `novais_`** | O sublinhado do @novais_.dev vira o cursor piscando: o site sendo escrito |
+| 3 | **Tag ‹n›** | O n dentro de uma tag de código; assinatura `<novais/>` |
+| 4 | **v/n** | Iniciais como caminho de pasta: `victor/novais` |
+| 5 | **N com seta** | A perna do N sobe e vira seta: crescimento, link para fora |
+| 6 | **N em pixels** | O N numa grade de pixels com um pixel verde aceso |
+| 7 | **Chaves com broto** | `{ }` do código guardando um broto: une dev e o significado de "novais" |
+| 8 | **Sulcos em N** | O N como campo arado; a diagonal mais nova em verde |
+| 9 | **Selo do artesão** | Carimbo com "Victor Novais · Sites · Salvador" e "vn" no centro |
+| A | **Noval** (rodada 1) | O n feito de três sulcos |
+
+**Minhas favoritas:** **1 (V·N)** é a mais forte como marca pessoal: única, legível a 16 px e com as suas iniciais. **2 (Cursor)** é a mais simples e já conversa com o seu @. **7 (Chaves com broto)** é a que melhor junta dev e o sentido do sobrenome.
+
 ### 1.4 Do rascunho à logo final
 1. **Você escolhe a direção** (ou uma mistura, como A com o balão no selo).
 2. **Refino do símbolo:** construção em grade, espessuras compensadas para não "engordar" em tamanho pequeno, versão simplificada para 16 px.
