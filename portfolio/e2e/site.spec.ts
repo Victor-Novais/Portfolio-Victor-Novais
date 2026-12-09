@@ -28,7 +28,7 @@ test("CTA do hero abre o WhatsApp da Novais com mensagem de projeto", async ({ p
   await page.goto("/");
   const cta = page.locator('a[data-origin="hero"]');
   const url = new URL((await cta.getAttribute("href")) ?? "");
-  expect(url.pathname).toBe("/557499896748");
+  expect(url.pathname).toBe("/5574998196748");
   expect(waText(await cta.getAttribute("href"))).toContain("começar um projeto");
 });
 
